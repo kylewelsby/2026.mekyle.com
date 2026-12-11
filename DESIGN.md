@@ -48,7 +48,7 @@ Fiona Finchett took the photographs in September 2026. Kyle holds a perpetual li
 | `plate-sofa-{1680,3360}.webp` | Sofa photograph at 1x and 2x; `plate-sofa-1280.webp` feeds the blur |
 | `linen-{pink,grey}-tile-{1680,3360}.webp` | Periodic curtain tiles, 281 and 562 rows |
 | `floor-{top,mid,bottom}-{1680,3360}.webp` | Floor haze between the two photographs |
-| `poster-live.webp`, `founder-film.en.vtt` | Film poster and caption track |
+| `poster-smiling.webp`, `founder-film.en.vtt` | Film poster and caption track |
 
 ### How the curtain joins the photograph
 
