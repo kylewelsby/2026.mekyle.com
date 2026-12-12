@@ -28,6 +28,7 @@ Most portfolios show you the finished meal. This one lets you watch the cooking.
 | `INITIAL-PROMPT.md` | Comprehensive briefing on Zola, design and strategy |
 | `openspec/` | Change proposals and capability specifications |
 | `openspec/changes/` | Active work: proposals, designs and task breakdowns |
+| `scripts/mail-dns.py` | Cloudflare DNS records that send `mekyle.com` mail to Proton Mail, with a dry run and a rollback |
 
 ## 🕰️ Previous Versions
 
