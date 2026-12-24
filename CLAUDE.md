@@ -138,7 +138,10 @@ For Nano Banana or similar tools, use these prompts:
 │   ├── founder.scss     # Homepage only
 │   ├── style.scss       # Other pages
 │   └── _variables.scss, _reset.scss, _base.scss, _layout.scss
+├── .github/workflows/
+│   └── new-year.yml     # Rebuilds the site each January (footer year, security.txt expiry)
 ├── static/
+│   ├── .well-known/     # security.txt
 │   ├── llms.txt
 │   ├── media/           # Photographs, curtain tiles, film poster and captions
 │   ├── brand/           # Wordmarks, ViaCara lockup, hand-drawn marks

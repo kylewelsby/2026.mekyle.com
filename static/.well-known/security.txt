@@ -1,0 +1,4 @@
+Contact: mailto:kyle.welsworth@pm.me
+Expires: 2027-01-31T00:00:00Z
+Preferred-Languages: en
+Canonical: https://mekyle.com/.well-known/security.txt

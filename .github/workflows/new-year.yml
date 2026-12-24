@@ -1,0 +1,44 @@
+name: New year
+
+# The footer year comes from now() at build time, so the site needs one build each January.
+# The security.txt commit starts that Cloudflare Pages build.
+# The cron is monthly because GitHub disables a schedule after 60 days without repository activity.
+on:
+  schedule:
+    - cron: "7 0 1 * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency: new-year
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FILE: static/.well-known/security.txt
+    steps:
+      - name: Keep the schedule enabled
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/new-year.yml/enable"
+
+      - name: Renew security.txt once a year
+        run: |
+          year="$(date -u +%Y)"
+          gh api "repos/$GITHUB_REPOSITORY/contents/$FILE?ref=main" > current.json
+          jq -r .content current.json | base64 -d > old.txt
+          sed "s/^Expires: .*/Expires: $((year + 1))-02-01T00:00:00Z/" old.txt > new.txt
+          grep -q "^Expires: $((year + 1))-" new.txt
+          if cmp -s old.txt new.txt; then
+            echo "security.txt is current for $year"
+            exit 0
+          fi
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$FILE" \
+            -f branch=main \
+            -f message="chore: refresh site for $year" \
+            -f content="$(base64 -w0 new.txt)" \
+            -f sha="$(jq -r .sha current.json)" \
+            --jq .commit.html_url
