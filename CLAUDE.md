@@ -139,7 +139,7 @@ For Nano Banana or similar tools, use these prompts:
 │   ├── style.scss       # Other pages
 │   └── _variables.scss, _reset.scss, _base.scss, _layout.scss
 ├── .github/workflows/
-│   └── new-year.yml     # Rebuilds the site each January (footer year, security.txt expiry)
+│   └── new-year.yml     # Rebuilds the site when the footer year or security.txt is stale
 ├── static/
 │   ├── .well-known/     # security.txt
 │   ├── llms.txt

@@ -8,12 +8,14 @@ Kyle Welsworth (formerly Kyle Welsby) is building ViaCara to connect clients wit
 
 It started at home. Kyle's wife is an independent therapist. Good practitioners are being asked to be marketers, and Kyle has built software since 1999. So he is building the part that helps connect clients with how practitioners work.
 
-ViaCara starts in Manchester, then grows city by city. Practitioners pay no subscription, and their first two introductions are free. Therapists, counsellors, hypnotherapists and coaches can join at https://viacara.com/for/.
-
-**Founder film (1 min 37 s):** https://assets.viacara.com/video/founder-film-1080p.cabb65f5566feaa0.mp4
-Captions are in the picture. The illustrations in the film were made with AI. A text transcript is on https://mekyle.com/.
+ViaCara starts in Manchester, then grows city by city. Practitioners pay no subscription, and their first two introductions are free. Therapists, counsellors, hypnotherapists and coaches can join.
 
 Questions about ViaCara go to hello@viacara.com. Kyle reads every message and answers them himself.
+
+- [ViaCara](https://viacara.com/): the platform
+- [Join ViaCara](https://viacara.com/for/): for therapists, counsellors, hypnotherapists and coaches
+- [Founder film](https://assets.viacara.com/video/founder-film-1080p.cabb65f5566feaa0.mp4): 1 min 37 s, captions in the picture, illustrations made with AI
+- [Film transcript](https://mekyle.com/#transcript): text version on the homepage
 
 ## Engineering
 
@@ -91,9 +93,7 @@ Teams adopted it organically. Shapes as well as colours reduce cognitive load an
 
 ## Speaking and Writing
 
-**Password with a Capital P** (Pusher, 2019)
-User authentication patterns and Magic Links. Reducing complexity for users while improving application security.
-Watch: https://www.youtube.com/watch?v=QPzE3AJGk0w
+- [Password with a Capital P](https://www.youtube.com/watch?v=QPzE3AJGk0w): Pusher, 2019. User authentication patterns and Magic Links. Reducing complexity for users while improving application security.
 
 **Spec-Driven Development**
 Aligning humans and AI-assisted coding around shared intent. A document-first, code-later approach that uses deterministic decision engines for safety and cost control.
@@ -108,17 +108,17 @@ Aligning humans and AI-assisted coding around shared intent. A document-first, c
 
 ## Outside of Work
 
-- **Music:** DJ mixes on SoundCloud (soundcloud.com/mekyle) and Mixcloud (mixcloud.com/kylewelsby)
-- **Dance:** Brazilian Zouk (instagram.com/halfcubedance)
+- **Music:** DJ mixes on [SoundCloud](https://soundcloud.com/mekyle) and [Mixcloud](https://www.mixcloud.com/kylewelsby/)
+- **Dance:** Brazilian Zouk on [Instagram](https://www.instagram.com/halfcubedance/)
 - **Riding:** on his motorbike
 
 ## Contact
 
 - **Email:** kyle.welsworth@pm.me
 - **ViaCara:** hello@viacara.com
-- **LinkedIn:** linkedin.com/in/mekyle
-- **GitHub:** github.com/kylewelsby
-- **Website:** mekyle.com
+- [LinkedIn](https://www.linkedin.com/in/mekyle/): career history
+- [GitHub](https://github.com/kylewelsby): code
+- [Website](https://mekyle.com/): founder letter and engineering record
 
 Photography on mekyle.com by Fiona Finchett.
 
