@@ -11,6 +11,7 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+  Link: </llms.txt>; rel="describedby"; type="text/plain"
   Access-Control-Allow-Origin: https://mekyle.com
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://plausible.io https://cloudflareinsights.com; media-src 'self' https://assets.viacara.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 

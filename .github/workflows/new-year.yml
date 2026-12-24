@@ -1,0 +1,50 @@
+name: New year
+
+# The footer year comes from now() at build time, so the site needs one build each January.
+# The security.txt commit starts that Cloudflare Pages build. A failed build retries on the next run.
+# The cron is twice a month because GitHub disables a schedule after 60 days without repository activity.
+on:
+  schedule:
+    - cron: "7 0 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency: new-year
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FILE: static/.well-known/security.txt
+      SITE: https://2026-mekyle-com.pages.dev
+    steps:
+      - name: Keep the schedule enabled
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/new-year.yml/enable"
+
+      - name: Rebuild when the footer year or security.txt is stale
+        run: |
+          year="$(date -u +%Y)"
+          curl -fsS --retry 3 --max-time 30 -o page.html "$SITE/"
+          curl -fsS --retry 3 --max-time 30 -o live.txt "$SITE/.well-known/security.txt"
+          grep -qE "© [0-9]{4}" page.html
+          expires="$(grep '^Expires: ' live.txt | cut -d' ' -f2)"
+          expires_at="$(date -ud "$expires" +%s)"
+          if grep -q "© $year" page.html && [ "$expires_at" -gt "$(date -ud '+45 days' +%s)" ]; then
+            echo "Footer shows $year. security.txt expires $expires."
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/contents/$FILE?ref=main" > current.json
+          jq -er .content current.json > content.b64
+          base64 -d content.b64 > old.txt
+          sed "s/^Expires: .*/Expires: $(date -ud '+364 days' +%FT00:00:00Z)/" old.txt > new.txt
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$FILE" \
+            -f branch=main \
+            -f message="chore: refresh site for $year" \
+            -f content="$(base64 -w0 new.txt)" \
+            -f sha="$(jq -r .sha current.json)" \
+            --jq .commit.html_url
